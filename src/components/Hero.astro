@@ -1,0 +1,166 @@
+---
+import heroBg from '../assets/daniel-alcala-perita-studio.png';
+import logo from '../assets/cropped-logo-perita-studio-180x60-1.png';
+---
+<section class="hero-section section" id="hero">
+  
+  <!-- Fun Intro Image Container -->
+  <div class="intro-image-container">
+    <img src={heroBg.src} alt="Daniel Alcala Perita Studio" class="intro-image" />
+  </div>
+  
+  <div class="hero-content">
+    <h1 class="hero-title" aria-label="Perita Studio">
+      <img src={logo.src} alt="Perita Studio Logo" class="hero-logo" />
+      <span class="company-name text-gradient">PERITA STUDIO</span>
+    </h1>
+    <p class="hero-subtitle text-secondary">
+      Realizamos la profesionalización digital de tu proyecto, de tú a tú. Todo muy perita.
+    </p>
+  </div>
+
+  <!-- Background Layer -->
+  <div class="cinematic-bg-solid"></div>
+</section>
+
+<style>
+  .hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--bg-color);
+  }
+
+  .cinematic-bg-solid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(217, 239, 47, 0.05) 0%, transparent 70%);
+    z-index: 0;
+  }
+  
+  .intro-image-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+  }
+  
+  .intro-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: brightness(1) drop-shadow(0 0 30px rgba(217, 239, 47, 0.4));
+    border: 4px solid var(--accent-color);
+    transform: scale(0); /* starts hidden */
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0 1rem;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  
+  .hero-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .hero-logo {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(217, 239, 47, 0.4));
+    margin-bottom: 1rem;
+  }
+
+  .company-name {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+    max-width: 800px;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  
+  document.addEventListener('loaderFinished', () => {
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Fusion Sequence
+    const tl = gsap.timeline();
+    
+    // 1. The image POPS in dynamically
+    tl.to('.intro-image', {
+      scale: 1,
+      duration: 1.5,
+      ease: 'elastic.out(1, 0.5)'
+    }, 0)
+    // Plays around gently
+    .to('.intro-image', {
+      rotation: 10,
+      scale: 1.05,
+      duration: 1,
+      yoyo: true,
+      repeat: 1,
+      ease: 'sine.inOut'
+    }, 0.5)
+    // 2. Fusion: Image spins violently and shrinks to 0, merging with background
+    .to('.intro-image', {
+      scale: 0,
+      rotation: -180,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'back.in(1.5)'
+    }, 2.5)
+    
+    // 3. Explosion: As the image reaches 0, the logo and text blast outwards!
+    .to('.hero-content', {
+      opacity: 1,
+      scale: 1,
+      duration: 1.5,
+      ease: 'elastic.out(1, 0.5)'
+    }, 2.8) // Starts right before the image disappears
+    
+    // 4. Subtitle slides in
+    .fromTo('.hero-subtitle', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }, 
+      '-=1'
+    );
+    
+  });
+</script>

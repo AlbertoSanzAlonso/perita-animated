@@ -1,0 +1,100 @@
+---
+---
+<section class="scrolling-text-section">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__inner" id="marquee-inner">
+      <span class="marquee__line">DISEÑO ✺ SOCIAL ✺ DIGITAL ✺ </span>
+      <span class="marquee__line">DISEÑO ✺ SOCIAL ✺ DIGITAL ✺ </span>
+      <span class="marquee__line">DISEÑO ✺ SOCIAL ✺ DIGITAL ✺ </span>
+      <span class="marquee__line">DISEÑO ✺ SOCIAL ✺ DIGITAL ✺ </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scrolling-text-section {
+    padding: 2vh 0;
+    overflow: hidden;
+    background: var(--accent-color);
+    transform: rotate(-2deg) scale(1.1);
+    margin: 80px 0;
+    box-shadow: 0 0 30px rgba(217, 239, 47, 0.2);
+  }
+  
+  .marquee {
+    position: relative;
+    width: 100vw;
+    height: 120px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .marquee__inner {
+    display: flex;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  
+  .marquee__line {
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--bg-color);
+    padding: 0 1rem;
+    letter-spacing: 2px;
+  }
+  
+  @media (max-width: 768px) {
+    .marquee__line { font-size: 2.5rem; }
+    .marquee { height: 80px; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Smooth infinite scrolling with ScrollTrigger velocity influence
+    const inner = document.getElementById('marquee-inner');
+    if (!inner) return;
+
+    let xPos = 0;
+    let direction = -1; // -1 for left, 1 for right
+    let baseSpeed = 1.5;
+    let velocityTarget = 0;
+
+    // Use ScrollTrigger to update velocityTarget based on scroll velocity
+    ScrollTrigger.create({
+      trigger: document.body,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => {
+        // Adjust these multipliers to taste
+        velocityTarget = self.getVelocity() / 500;
+      }
+    });
+
+    // Custom GSAP ticker function for smooth infinite loop
+    gsap.ticker.add(() => {
+      // Lerp velocity so it smoothes out
+      velocityTarget += (0 - velocityTarget) * 0.1;
+
+      // Base move + scroll interaction
+      xPos += (baseSpeed + Math.abs(velocityTarget)) * direction;
+      
+      // Calculate how far we can reset
+      const lineWidth = window.innerWidth > 768 ? inner.scrollWidth / 4 : inner.scrollWidth / 4;
+      
+      if (Math.abs(xPos) >= lineWidth && direction === -1) {
+        xPos = 0;
+      } else if (xPos >= 0 && direction === 1) {
+        xPos = -lineWidth;
+      }
+      
+      gsap.set(inner, { x: xPos });
+    });
+  });
+</script>

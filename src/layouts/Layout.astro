@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Experta en Marketing Online y Diseño Digital." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div id="loader" class="fixed inset-0 z-50 bg-black flex items-center justify-center transition-opacity duration-1000" style="position: fixed; inset: 0; z-index: 50; background: var(--bg-color); display: flex; align-items: center; justify-content: center; transition: opacity 1s; pointer-events: none;">
+      <h2 style="font-family: var(--font-sans); color: var(--accent-color); font-size: 2rem; letter-spacing: 0.1em; text-transform: uppercase;" class="loader-text">Cargando...</h2>
+    </div>
+
+    <main id="smooth-wrapper">
+      <div id="smooth-content">
+        <slot />
+      </div>
+    </main>
+
+    <script>
+      import Lenis from 'lenis';
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Initialize Lenis
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+      });
+
+      // Integrate Lenis with GSAP ScrollTrigger
+      lenis.on('scroll', ScrollTrigger.update);
+      
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      
+      gsap.ticker.lagSmoothing(0);
+
+      // Loader animation
+      window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        if (loader) {
+          gsap.to('.loader-text', {
+            opacity: 0,
+            y: -20,
+            duration: 0.8,
+            ease: 'power2.in',
+            onComplete: () => {
+              gsap.to(loader, {
+                opacity: 0,
+                duration: 0.5,
+                onComplete: () => {
+                  loader.style.display = 'none';
+                  // trigger intro animations
+                  document.dispatchEvent(new CustomEvent('loaderFinished'));
+                }
+              });
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

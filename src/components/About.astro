@@ -1,0 +1,185 @@
+---
+---
+<section class="about-section section" id="about">
+  <div class="container about-container">
+    <div class="about-text">
+      <h2 class="section-title reveal-text">
+        <span class="line"><span class="word text-secondary">02</span></span>
+        <span class="line"><span class="word text-accent">¿Por qué Perita Studio?</span></span>
+      </h2>
+      <div class="stats mt-5" style="display: flex; flex-direction: column; gap: 2rem;">
+        <div class="stat-item reveal-stat">
+          <span class="stat-num text-gradient">Diseño creativo</span>
+          <span class="stat-label text-secondary" style="font-size: 1rem; line-height: 1.5; text-transform: none; letter-spacing: 0;">¿Buscas algo diferente a lo convencional? En Perita Studio apostamos por el diseño creativo y llamativo, que resulte visual y funcional para nuestros clientes.</span>
+        </div>
+        <div class="stat-item reveal-stat">
+          <span class="stat-num text-gradient">Cercanía y mutuo acuerdo</span>
+          <span class="stat-label text-secondary" style="font-size: 1rem; line-height: 1.5; text-transform: none; letter-spacing: 0;">¿De Benalmádena o alrededores? Apostamos por una filosofía win-to-win. Queremos acompañarte desde el lanzamiento del proyecto hasta que alcances tus metas.</span>
+        </div>
+        <div class="stat-item reveal-stat">
+          <span class="stat-num text-gradient">Estrategia personalizada</span>
+          <span class="stat-label text-secondary" style="font-size: 1rem; line-height: 1.5; text-transform: none; letter-spacing: 0;">No eres la copia de nadie, eres tú. Cada proyecto, incluso diferentes acciones de un mismo, requieren personalizaciones. Nos adaptamos a ti.</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="about-image-wrapper reveal-image">
+      <div class="about-image">
+        <!-- Abstract gradient block to represent perita studio -->
+        <div class="gradient-mesh"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  
+  .section-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  
+  .line {
+    display: block;
+    overflow: hidden;
+  }
+  
+  .word {
+    display: block;
+    transform: translateY(110%);
+  }
+  
+  .text-accent {
+    color: var(--accent-color);
+  }
+  
+  .mt-4 { margin-top: 2rem; }
+  .mt-5 { margin-top: 3rem; }
+  
+  .reveal-content {
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  
+  .stats {
+    display: flex;
+    gap: 2rem;
+  }
+  
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  
+  .stat-num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  
+  .stat-label {
+    font-size: 1rem;
+  }
+  
+  .about-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    background-color: #111;
+    border-radius: 20px;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  
+  .gradient-mesh {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(217, 239, 47, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(184, 204, 39, 0.6) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(5, 5, 5, 1) 40%, transparent 100%);
+    background-color: var(--bg-color);
+    background-size: 200% 200%;
+    animation: gradientMove 10s ease infinite alternate;
+  }
+  
+  @keyframes gradientMove {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+  }
+  
+  @media (max-width: 992px) {
+    .about-container { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image-wrapper { max-width: 500px; margin: 0 auto; }
+    .stats { justify-content: center; flex-wrap: wrap; }
+    .about-text { text-align: center; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  
+  // wait for DOM loaded to attach triggers
+  document.addEventListener('DOMContentLoaded', () => {
+    gsap.registerPlugin(ScrollTrigger);
+    
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.about-section',
+        start: 'top 70%',
+        end: 'bottom 20%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+    
+    tl.to('.about-section .word', {
+      y: '0%',
+      duration: 1,
+      stagger: 0.15,
+      ease: 'power3.out'
+    })
+    .to('.reveal-content', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      ease: 'power2.out'
+    }, '-=0.5')
+    .to('.reveal-stat', {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      stagger: 0.2,
+      ease: 'back.out(1.5)'
+    }, '-=0.4')
+    .to('.reveal-image', {
+      opacity: 1,
+      scale: 1,
+      duration: 1.2,
+      ease: 'power4.out'
+    }, '-=1');
+    
+    // Parallax effect on the image container
+    gsap.to('.about-image', {
+      y: '20%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.about-section',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+  });
+</script>
